@@ -4,6 +4,8 @@ from parsers.supplier_b_parser import parse_supplier_b
 from normalisers.supplier_a_normaliser import normalise_supplier_a
 from normalisers.supplier_b_normaliser import normalise_supplier_b
 
+from validators.product_validator import validate_product
+
 
 
 def main():
@@ -22,8 +24,30 @@ def main():
 
     print("Total products loaded:", len(all_products))
 
+    accepted_products = []
+    rejected_products = []
+
     for product in all_products:
-        print(product)
+        errors = validate_product(product)
+        errors = validate_product(product)
+
+        if errors:
+            rejected_products.append({
+                "product": product,
+                "errors": errors,
+            })
+        else:
+            accepted_products.append(product)
+
+    print("Accepted:", len(accepted_products))
+    print("Rejected:", len(rejected_products))
+
+    for rejection in rejected_products:
+        product = rejection["product"]
+
+        print("Supplier:", product["supplier"])
+        print("Product ID:", product["source_id"])
+        print("Errors:", rejection["errors"])
 
 
 if __name__ == "__main__":

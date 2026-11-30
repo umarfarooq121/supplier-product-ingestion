@@ -5,6 +5,7 @@ from normalisers.supplier_a_normaliser import normalise_supplier_a
 from normalisers.supplier_b_normaliser import normalise_supplier_b
 
 from validators.product_validator import validate_product
+from writers.report_writer import write_rejected_report
 
 
 
@@ -38,6 +39,8 @@ def main():
             })
         else:
             accepted_products.append(product)
+            
+    write_rejected_report(rejected_products, "reports/rejected_products.json")
 
     print("Accepted:", len(accepted_products))
     print("Rejected:", len(rejected_products))
@@ -49,6 +52,6 @@ def main():
         print("Product ID:", product["source_id"])
         print("Errors:", rejection["errors"])
 
-
+    
 if __name__ == "__main__":
     main()

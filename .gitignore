@@ -5,3 +5,5 @@ venv/
 .env
 .vscode/
 logs/output/
+reports/*
+!reports/.gitkeep

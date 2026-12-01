@@ -6,6 +6,7 @@ from normalisers.supplier_b_normaliser import normalise_supplier_b
 
 from validators.product_validator import validate_product
 from writers.report_writer import write_rejected_report
+from validators.duplicate_checker import find_duplicates
 
 
 
@@ -39,6 +40,14 @@ def main():
             })
         else:
             accepted_products.append(product)
+
+    accepted_products, duplicate_products = find_duplicates(accepted_products)
+
+    for product in duplicate_products:
+        rejected_products.append({
+            "product": product,
+            "errors": ["Duplicate product in feed"],
+        })
             
     write_rejected_report(rejected_products, "reports/rejected_products.json")
 

@@ -8,6 +8,9 @@ from validators.product_validator import validate_product
 from writers.report_writer import write_rejected_report
 from validators.duplicate_checker import find_duplicates
 
+from database.connection import get_connection
+from database.product_loader import load_products
+
 
 
 def main():
@@ -50,6 +53,11 @@ def main():
         })
             
     write_rejected_report(rejected_products, "reports/rejected_products.json")
+
+
+    connection = get_connection()
+    load_products(connection, accepted_products)
+    connection.close()
 
     print("Accepted:", len(accepted_products))
     print("Rejected:", len(rejected_products))

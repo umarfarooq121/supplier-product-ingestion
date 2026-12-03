@@ -11,9 +11,15 @@ from validators.duplicate_checker import find_duplicates
 from database.connection import get_connection
 from database.product_loader import load_products
 
+import logging
+from logs.logging_setup import setup_logging
+
 
 
 def main():
+    setup_logging()
+    logging.info("Pipeline started")
+
     supplier_a_products = parse_supplier_a()
     supplier_b_products = parse_supplier_b()
 
@@ -61,6 +67,13 @@ def main():
 
     print("Accepted:", len(accepted_products))
     print("Rejected:", len(rejected_products))
+
+    logging.info(
+        "Pipeline finished: total=%s accepted=%s rejected=%s",
+        len(all_products),
+        len(accepted_products),
+        len(rejected_products),
+    )
 
     for rejection in rejected_products:
         product = rejection["product"]

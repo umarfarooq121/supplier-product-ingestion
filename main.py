@@ -61,9 +61,13 @@ def main():
     write_rejected_report(rejected_products, "reports/rejected_products.json")
 
 
-    connection = get_connection()
-    load_products(connection, accepted_products)
-    connection.close()
+    try:
+        connection = get_connection()
+        load_products(connection, accepted_products)
+        connection.close()
+        logging.info("Loaded %s products into PostgreSQL", len(accepted_products))
+    except Exception:
+        logging.exception("Database load failed")
 
     print("Accepted:", len(accepted_products))
     print("Rejected:", len(rejected_products))

@@ -61,10 +61,13 @@ def main():
     write_rejected_report(rejected_products, "reports/rejected_products.json")
 
 
+    load_succeeded = False
+
     try:
         connection = get_connection()
         load_products(connection, accepted_products)
         connection.close()
+        load_succeeded = True
         logging.info("Loaded %s products into PostgreSQL", len(accepted_products))
     except Exception:
         logging.exception("Database load failed")
@@ -73,10 +76,11 @@ def main():
     print("Rejected:", len(rejected_products))
 
     logging.info(
-        "Pipeline finished: total=%s accepted=%s rejected=%s",
+        "Pipeline finished: total=%s accepted=%s rejected=%s database_load=%s",
         len(all_products),
         len(accepted_products),
         len(rejected_products),
+        "success" if load_succeeded else "FAILED",
     )
 
     for rejection in rejected_products:

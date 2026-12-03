@@ -82,6 +82,13 @@ def main():
         print("Product ID:", product["source_id"])
         print("Errors:", rejection["errors"])
 
+        logging.warning(
+            "Rejected product: supplier=%s source_id=%s errors=%s",
+            product["supplier"],
+            product["source_id"],
+            rejection["errors"],
+        )
+
     
 if __name__ == "__main__":
     main()
